@@ -1,0 +1,42 @@
+{
+  "page": "announcements",
+  "title": "Campus Notice Board",
+  "subtitle": "Official newsletters, events updates, and technical circulars",
+  "widgets": [
+    {
+      "type": "conditional_widget",
+      "roles": ["Faculty", "Admin"],
+      "content": [
+        {
+          "type": "form",
+          "title": "Draft New Announcement",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Announcement Title",
+              "type": "text",
+              "placeholder": "e.g. Mid-Semester Exams Time Table",
+              "required": true
+            },
+            {
+              "name": "content",
+              "label": "Notice Content (Markdown supported)",
+              "type": "textarea",
+              "placeholder": "Write circular details...",
+              "required": true
+            }
+          ],
+          "submit_url": "/api/announcements",
+          "submit_method": "POST",
+          "success_message": "Notice published and broadcasts sent to all student feeds!",
+          "redirect_page": "announcements"
+        }
+      ]
+    },
+    {
+      "type": "announcements_list",
+      "title": "Broadcast Archive",
+      "endpoint": "/api/announcements"
+    }
+  ]
+}

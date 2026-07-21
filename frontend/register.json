@@ -1,0 +1,105 @@
+{
+  "page": "register",
+  "title": "Join Smart Campus",
+  "subtitle": "Create an account to register your campus identity",
+  "fields": [
+    {
+      "name": "username",
+      "label": "Username",
+      "type": "text",
+      "placeholder": "Choose a username",
+      "required": true
+    },
+    {
+      "name": "password",
+      "label": "Password",
+      "type": "password",
+      "placeholder": "Choose a secure password",
+      "required": true
+    },
+    {
+      "name": "role",
+      "label": "Portal Access Role",
+      "type": "select",
+      "options": ["Student", "Faculty", "Admin"],
+      "default": "Student",
+      "required": true
+    },
+    {
+      "name": "name",
+      "label": "Full Name",
+      "type": "text",
+      "placeholder": "Enter your full name",
+      "conditional_show": true,
+      "depends_on": "role",
+      "depends_values": ["Student", "Faculty"]
+    },
+    {
+      "name": "roll_number",
+      "label": "Student Roll Number",
+      "type": "text",
+      "placeholder": "e.g. CS202604",
+      "conditional_show": true,
+      "depends_on": "role",
+      "depends_values": ["Student"]
+    },
+    {
+      "name": "branch",
+      "label": "Academic Branch",
+      "type": "select",
+      "options": [
+        "Computer Science & Engineering",
+        "Information Technology",
+        "Electronics & Communication",
+        "Electrical Engineering",
+        "Mechanical Engineering",
+        "Civil Engineering"
+      ],
+      "conditional_show": true,
+      "depends_on": "role",
+      "depends_values": ["Student"]
+    },
+    {
+      "name": "year",
+      "label": "Year of Study",
+      "type": "select",
+      "options": [
+        "1st Year (Freshman)",
+        "2nd Year (Sophomore)",
+        "3rd Year (Junior)",
+        "4th Year (Senior)"
+      ],
+      "conditional_show": true,
+      "depends_on": "role",
+      "depends_values": ["Student"]
+    },
+    {
+      "name": "department",
+      "label": "Faculty Department",
+      "type": "select",
+      "options": [
+        "Computer Science & Engineering",
+        "Information Technology",
+        "Electronics & Communication",
+        "Electrical Engineering",
+        "Mechanical Engineering",
+        "Civil Engineering"
+      ],
+      "conditional_show": true,
+      "depends_on": "role",
+      "depends_values": ["Faculty"]
+    },
+    {
+      "name": "designation",
+      "label": "Faculty Designation",
+      "type": "text",
+      "placeholder": "e.g. Assistant Professor",
+      "conditional_show": true,
+      "depends_on": "role",
+      "depends_values": ["Faculty"]
+    }
+  ],
+  "submit_url": "/api/auth/register",
+  "submit_method": "POST",
+  "redirect_page": "login"
+}

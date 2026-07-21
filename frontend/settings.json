@@ -1,0 +1,32 @@
+{
+  "page": "settings",
+  "title": "Portal Settings",
+  "subtitle": "Configure notifications and workspace themes",
+  "widgets": [
+    {
+      "type": "settings_panel",
+      "title": "Theme & Presentation Customizer",
+      "options": [
+        {
+          "name": "portal_theme",
+          "label": "Select Theme Mode",
+          "type": "select",
+          "options": ["Vibrant Dark (Glassmorphic)", "Sleek Midnight", "High Contrast Dark"],
+          "default": "Vibrant Dark (Glassmorphic)"
+        },
+        {
+          "name": "enable_notifications",
+          "label": "Enable Desktop Toast Notifications",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "auto_refresh",
+          "label": "Auto-sync Dashboard Data",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

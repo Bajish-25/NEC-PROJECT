@@ -1,0 +1,40 @@
+{
+  "page": "attendance",
+  "title": "Attendance Registry",
+  "subtitle": "Track lectures attended and log classroom checklists",
+  "widgets": [
+    {
+      "type": "conditional_widget",
+      "roles": ["Student"],
+      "content": [
+        {
+          "type": "metric_summary_box",
+          "title": "My Lecture Statistics",
+          "endpoint": "/api/attendance/summary"
+        },
+        {
+          "type": "data_table",
+          "title": "Lecture Attendance History",
+          "endpoint": "/api/attendance/my",
+          "columns": [
+            {"key": "date", "label": "Session Date"},
+            {"key": "subject", "label": "Subject Module"},
+            {"key": "status", "label": "Registry Status", "badge": true}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "conditional_widget",
+      "roles": ["Faculty", "Admin"],
+      "content": [
+        {
+          "type": "attendance_marker_panel",
+          "title": "Mark Session Roster",
+          "students_endpoint": "/api/students",
+          "submit_url": "/api/attendance"
+        }
+      ]
+    }
+  ]
+}

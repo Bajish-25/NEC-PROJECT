@@ -1,0 +1,12 @@
+{
+  "page": "timetable",
+  "title": "Weekly Timetable",
+  "subtitle": "Inspect your scheduled lectures, classrooms, and instructors",
+  "widgets": [
+    {
+      "type": "timetable_grid",
+      "title": "Academic Lecture Grid",
+      "endpoint": "/api/timetable"
+    }
+  ]
+}

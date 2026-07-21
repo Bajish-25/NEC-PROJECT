@@ -1,0 +1,55 @@
+{
+  "page": "profile",
+  "title": "Academic Identity Profile",
+  "subtitle": "Manage your registered portal details and credentials",
+  "widgets": [
+    {
+      "type": "profile_card",
+      "student_endpoint": "/api/students/me",
+      "faculty_endpoint": "/api/faculty/me"
+    },
+    {
+      "type": "form",
+      "title": "Update Portal Profile",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Full Name",
+          "type": "text",
+          "placeholder": "Update your name",
+          "required": false
+        },
+        {
+          "name": "branch",
+          "label": "Academic Branch (Students)",
+          "type": "select",
+          "options": [
+            "Computer Science & Engineering",
+            "Information Technology",
+            "Electronics & Communication",
+            "Electrical Engineering",
+            "Mechanical Engineering",
+            "Civil Engineering"
+          ],
+          "required": false
+        },
+        {
+          "name": "year",
+          "label": "Year of Study (Students)",
+          "type": "select",
+          "options": [
+            "1st Year (Freshman)",
+            "2nd Year (Sophomore)",
+            "3rd Year (Junior)",
+            "4th Year (Senior)"
+          ],
+          "required": false
+        }
+      ],
+      "load_data_endpoint": "/api/students/me",
+      "submit_url_pattern": "/api/students/{roll_number}",
+      "submit_method": "PUT",
+      "redirect_page": "profile"
+    }
+  ]
+}

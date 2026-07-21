@@ -1,0 +1,76 @@
+{
+  "page": "results",
+  "title": "Semester Results",
+  "subtitle": "Inspect your examination report card and register marks sheets",
+  "widgets": [
+    {
+      "type": "conditional_widget",
+      "roles": ["Student"],
+      "content": [
+        {
+          "type": "data_table",
+          "title": "Exam Grade Summary",
+          "endpoint": "/api/results/my",
+          "columns": [
+            {"key": "semester", "label": "Semester Term"},
+            {"key": "subject", "label": "Subject Module"},
+            {"key": "marks", "label": "Marks Secured (100)", "badge": false},
+            {"key": "grade", "label": "Letter Grade", "badge": true}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "conditional_widget",
+      "roles": ["Faculty", "Admin"],
+      "content": [
+        {
+          "type": "form",
+          "title": "Enter Examination Results",
+          "fields": [
+            {
+              "name": "student_id",
+              "label": "Select Roster Student",
+              "type": "select",
+              "options_endpoint": "/api/students",
+              "options_value_key": "id",
+              "options_label_key": "roll_number",
+              "required": true
+            },
+            {
+              "name": "subject",
+              "label": "Academic Subject Module",
+              "type": "text",
+              "placeholder": "e.g. Artificial Intelligence",
+              "required": true
+            },
+            {
+              "name": "marks",
+              "label": "Marks Secured (Out of 100)",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "grade",
+              "label": "Letter Grade",
+              "type": "select",
+              "options": ["A+", "A", "B+", "B", "C+", "C", "D", "F"],
+              "required": true
+            },
+            {
+              "name": "semester",
+              "label": "Semester Term",
+              "type": "select",
+              "options": ["1", "2", "3", "4", "5", "6", "7", "8"],
+              "required": true
+            }
+          ],
+          "submit_url": "/api/results",
+          "submit_method": "POST",
+          "success_message": "Results updated successfully!",
+          "redirect_page": "results"
+        }
+      ]
+    }
+  ]
+}

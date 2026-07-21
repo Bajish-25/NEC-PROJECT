@@ -1,0 +1,69 @@
+{
+  "page": "assignments",
+  "title": "Course Assignments",
+  "subtitle": "Publish coursework, upload submissions, and inspect marksheets",
+  "widgets": [
+    {
+      "type": "conditional_widget",
+      "roles": ["Faculty", "Admin"],
+      "content": [
+        {
+          "type": "form",
+          "title": "Publish New Assignment",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Assignment Title",
+              "type": "text",
+              "placeholder": "e.g. Compiler Design Lab 1",
+              "required": true
+            },
+            {
+              "name": "subject",
+              "label": "Academic Subject Module",
+              "type": "text",
+              "placeholder": "e.g. Compiler Design",
+              "required": true
+            },
+            {
+              "name": "due_date",
+              "label": "Due Submission Date",
+              "type": "date",
+              "required": true
+            },
+            {
+              "name": "description",
+              "label": "Assignment Instructions",
+              "type": "textarea",
+              "placeholder": "Enter task guidelines...",
+              "required": true
+            }
+          ],
+          "submit_url": "/api/assignments",
+          "submit_method": "POST",
+          "success_message": "Assignment created! Notification alerts dispatched.",
+          "redirect_page": "assignments"
+        },
+        {
+          "type": "faculty_submissions_viewer",
+          "title": "Review Student Submissions",
+          "assignments_endpoint": "/api/assignments",
+          "submissions_url_pattern": "/api/assignments/{id}/submissions",
+          "grade_url_pattern": "/api/assignments/submissions/{id}/grade"
+        }
+      ]
+    },
+    {
+      "type": "conditional_widget",
+      "roles": ["Student"],
+      "content": [
+        {
+          "type": "student_assignments_list",
+          "title": "Course Tasks & Upload Center",
+          "endpoint": "/api/assignments",
+          "upload_url_pattern": "/api/assignments/{id}/submit"
+        }
+      ]
+    }
+  ]
+}

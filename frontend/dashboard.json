@@ -1,0 +1,92 @@
+{
+  "page": "dashboard",
+  "title": "Campus Dashboard",
+  "subtitle": "Overview of announcements, schedules, and analytics",
+  "widgets": [
+    {
+      "type": "metrics",
+      "items": [
+        {
+          "id": "metric-students",
+          "label": "Total Roster Students",
+          "endpoint": "/api/students/count",
+          "data_key": "count",
+          "icon": "🎓",
+          "color": "#4D96FF"
+        },
+        {
+          "id": "metric-notices",
+          "label": "Active Broadcasts",
+          "endpoint": "/api/announcements/count",
+          "data_key": "count",
+          "icon": "📢",
+          "color": "#FF6B6B"
+        },
+        {
+          "id": "metric-attendance",
+          "label": "Attendance Rate",
+          "endpoint": "/api/attendance/summary",
+          "data_key": "percentage",
+          "icon": "✅",
+          "suffix": "%",
+          "color": "#6BCB77"
+        }
+      ]
+    },
+    {
+      "type": "layout_split",
+      "columns": [
+        {
+          "width": 8,
+          "widgets": [
+            {
+              "type": "announcements_list",
+              "title": "Latest Campus Announcements",
+              "endpoint": "/api/announcements",
+              "limit": 3
+            },
+            {
+              "type": "students_table",
+              "title": "Directory Quick Search",
+              "endpoint": "/api/students",
+              "searchable": true,
+              "limit": 5
+            }
+          ]
+        },
+        {
+          "width": 4,
+          "widgets": [
+            {
+              "type": "quick_actions",
+              "title": "Navigation Shortcuts",
+              "actions": [
+                {
+                  "label": "Consult Campus AI Bot",
+                  "page": "chatbot",
+                  "icon": "🤖"
+                },
+                {
+                  "label": "View Weekly Schedule",
+                  "page": "timetable",
+                  "icon": "📅"
+                },
+                {
+                  "label": "Check Exam Results",
+                  "page": "results",
+                  "icon": "📊"
+                }
+              ]
+            },
+            {
+              "type": "notifications_box",
+              "title": "My Alert Center",
+              "endpoint": "/api/notifications",
+              "limit": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

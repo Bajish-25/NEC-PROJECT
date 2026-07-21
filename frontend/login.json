@@ -1,0 +1,24 @@
+{
+  "page": "login",
+  "title": "Welcome Back",
+  "subtitle": "Sign in to access your Smart Campus portal",
+  "fields": [
+    {
+      "name": "username",
+      "label": "Username",
+      "type": "text",
+      "placeholder": "Enter your username",
+      "required": true
+    },
+    {
+      "name": "password",
+      "label": "Password",
+      "type": "password",
+      "placeholder": "Enter your password",
+      "required": true
+    }
+  ],
+  "submit_url": "/api/auth/token",
+  "submit_method": "POST",
+  "redirect_page": "dashboard"
+}

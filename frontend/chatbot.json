@@ -1,0 +1,13 @@
+{
+  "page": "chatbot",
+  "title": "Smart Campus AI Assistant",
+  "subtitle": "Ask queries about your lecture timetables, class attendance rates, due homeworks, and academic circulars",
+  "widgets": [
+    {
+      "type": "chatbot_interface",
+      "title": "Interactive Assistant",
+      "placeholder": "Ask something (e.g., 'What is my schedule on Monday?' or 'Check my attendance')",
+      "submit_url": "/api/chatbot"
+    }
+  ]
+}

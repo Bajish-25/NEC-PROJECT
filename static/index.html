@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus AI</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- Dynamic Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- MAIN LOADING SCREEN -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+        <p>Loading Smart Campus AI System...</p>
+    </div>
+
+    <!-- AUTHENTICATION PANELS (Login & Register) -->
+    <div id="auth-wrapper" class="auth-wrapper hidden">
+        <div class="auth-box glass-panel">
+            <div class="auth-header">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <h1 id="auth-title">Welcome</h1>
+                <p id="auth-subtitle">Log in to enter the campus network</p>
+            </div>
+            
+            <!-- Auth Form -->
+            <form id="auth-form">
+                <div id="auth-form-fields"></div>
+                <button type="submit" id="auth-submit-btn" class="btn-primary">Sign In</button>
+            </form>
+
+            <div class="auth-footer">
+                <p id="auth-toggle-text">New to Smart Campus? <a href="#" id="auth-toggle-link">Create an Account</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION CONTAINER -->
+    <div id="app-wrapper" class="app-wrapper hidden">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-graduation-cap sidebar-logo-icon"></i>
+                <span class="sidebar-logo-text">Smart Campus</span>
+            </div>
+            
+            <div class="sidebar-user-profile glass-panel">
+                <div class="avatar"><i class="fa-solid fa-user-shield" id="profile-avatar-icon"></i></div>
+                <div class="user-info">
+                    <h4 id="user-display-name">Username</h4>
+                    <span id="user-display-role">Student</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul id="nav-list">
+                    <!-- Nav items dynamically injected here based on user role -->
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+            </div>
+        </aside>
+
+        <!-- MAIN LAYOUT AREA -->
+        <div class="main-content-layout">
+            
+            <!-- TOP NAVBAR -->
+            <header class="top-bar glass-panel">
+                <div class="top-bar-left">
+                    <button id="menu-toggle-btn" class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <h2 id="current-view-title">Dashboard</h2>
+                </div>
+                <div class="top-bar-right">
+                    <!-- Notifications Dropdown -->
+                    <div class="notif-dropdown-wrapper">
+                        <button id="notif-bell-btn" class="icon-btn">
+                            <i class="fa-solid fa-bell"></i>
+                            <span id="notif-badge" class="notif-badge hidden">0</span>
+                        </button>
+                        <div id="notif-dropdown-panel" class="notif-dropdown-panel glass-panel hidden">
+                            <div class="notif-dropdown-header">
+                                <h3>Notifications</h3>
+                                <button id="notif-clear-btn" class="text-btn">Mark all read</button>
+                            </div>
+                            <div id="notif-list-container" class="notif-list-container">
+                                <p class="empty-notifs">No notifications</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User status profile display -->
+                    <div class="top-profile-badge">
+                        <i class="fa-solid fa-circle status-dot-online"></i>
+                        <span id="top-username-badge">Username</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- MAIN DYNAMIC WIDGET AREA -->
+            <main id="main-view-container" class="main-view-container">
+                <!-- Widgets are dynamically injected here -->
+            </main>
+        </div>
+    </div>
+
+    <!-- Main JavaScript Application Logic -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
